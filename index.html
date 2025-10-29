@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+    <meta name="theme-color" content="#111111" />
+    <title>Arcadia Bistro — Menu</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <div id="app" class="app">
+        <header class="hero" role="banner">
+            <div class="hero__bg" aria-hidden="true"></div>
+            <div class="hero__glow" aria-hidden="true"></div>
+            <div class="hero__content">
+                <div class="brand">
+                    <span class="brand__crest" aria-hidden="true">✦</span>
+                    <h1 class="brand__name">Arcadia Bistro</h1>
+                    <p class="brand__tag">Seasonal Kitchen & Craft Drinks</p>
+                </div>
+                <div class="hero__actions">
+                    <button id="themeToggle" class="btn btn--ghost" aria-label="Toggle theme">🌙</button>
+                </div>
+            </div>
+            <div class="hero__wave" aria-hidden="true"></div>
+        </header>
+
+        <nav class="toolbar" role="navigation" aria-label="Menu controls">
+            <div class="tabs" role="tablist" aria-label="Categories">
+                <button class="tab is-active" role="tab" aria-selected="true" data-category="all">All</button>
+                <button class="tab" role="tab" aria-selected="false" data-category="starters">Starters</button>
+                <button class="tab" role="tab" aria-selected="false" data-category="mains">Mains</button>
+                <button class="tab" role="tab" aria-selected="false" data-category="desserts">Desserts</button>
+                <button class="tab" role="tab" aria-selected="false" data-category="drinks">Drinks</button>
+            </div>
+            <div class="search">
+                <input id="searchInput" class="input" type="search" placeholder="Search dishes, ingredients…" aria-label="Search menu" />
+            </div>
+        </nav>
+
+        <main id="content" class="content" role="main">
+            <section class="menu" aria-live="polite" aria-busy="false">
+                <div id="menuGrid" class="menu__grid"></div>
+            </section>
+        </main>
+
+        <dialog id="itemDialog" class="dialog">
+            <button class="dialog__close" aria-label="Close">✕</button>
+            <div class="dialog__media" id="dialogMedia"></div>
+            <div class="dialog__body">
+                <h2 id="dialogTitle" class="dialog__title"></h2>
+                <p id="dialogDesc" class="dialog__desc"></p>
+                <div class="dialog__meta">
+                    <div id="dialogTags" class="tags"></div>
+                    <div id="dialogPrice" class="price"></div>
+                </div>
+            </div>
+        </dialog>
+
+        <footer class="footer" role="contentinfo">
+            <p>© <span id="year"></span> Arcadia Bistro • Open daily 11am–11pm</p>
+        </footer>
+    </div>
+
+    <script src="app.js" defer></script>
+</body>
+</html>
+
+
